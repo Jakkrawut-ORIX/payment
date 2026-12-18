@@ -1,140 +1,1561 @@
-<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Lease Payment Schedule</title>
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lease Payment Schedule</title>
+
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+
 <style>
-:root{--ink:#1c2b36;--mute:#677a88;--line:#dbe3e8;--bg:#eff3f5;--card:#fff;--navy:#17394f;--navy2:#1f4e6b;--accent:#e0a526;--ok:#2f7d5b;--bad:#c0443f;--soft:#f5f8fa}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 'Noto Sans Thai',system-ui,Arial,sans-serif;-webkit-font-smoothing:antialiased}
-.wrap{max-width:1480px;margin:auto;padding:20px}
-header{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:16px}
-h1{margin:0;font-size:22px;font-weight:700;color:var(--navy)}header p{margin:2px 0 0;color:var(--mute);font-size:13px}
-.grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:16px;align-items:start}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px}
-.card>h2{margin:0;padding:14px 18px;font-size:15px;border-bottom:1px solid var(--line)}
-fieldset{border:0;margin:0;padding:16px 18px;border-bottom:1px solid var(--line)}
-fieldset:last-of-type{border-bottom:0}
-legend{float:left;width:100%;padding:0 0 10px;font-weight:700;font-size:13px;color:var(--navy2)}
-.fg{clear:both;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}
-.field.full{grid-column:1/-1}
-.field label{display:block;font-size:13px;font-weight:600;margin-bottom:4px}
-.field label small{font-weight:400;color:var(--mute);margin-left:4px}
-.req{color:var(--bad);margin-left:2px}
-.inp{position:relative}
-.inp input,.inp select{width:100%;height:42px;padding:0 12px;border:1px solid #c5d1d9;border-radius:8px;background:#fff;color:var(--ink);font:inherit;transition:border-color .15s,box-shadow .15s}
-.inp input.n{text-align:right;padding-right:48px}
-.inp .sfx{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:12px;color:var(--mute);pointer-events:none}
-.inp input::placeholder{color:#a3b1bb}
-.inp input:hover,.inp select:hover{border-color:#8fa8b8}
-.inp input:focus,.inp select:focus{outline:0;border-color:var(--navy2);box-shadow:0 0 0 3px rgba(31,78,107,.18)}
-.inp input.invalid{border-color:var(--bad);background:#fff8f7}
-.err{display:none;margin-top:3px;font-size:12px;color:var(--bad)}.invalid~.err{display:block}
-.hint{margin-top:3px;font-size:12px;color:var(--mute)}
-.actions{display:flex;gap:8px;flex-wrap:wrap;padding:14px 18px;border-top:1px solid var(--line);background:var(--soft);border-radius:0 0 12px 12px}
-button{height:40px;padding:0 16px;border:1px solid var(--navy2);border-radius:8px;background:var(--navy2);color:#fff;font:600 14px inherit;font-family:inherit;cursor:pointer}
-button:hover{background:var(--navy)}button.ghost{background:#fff;color:var(--navy2)}button.ghost:hover{background:#eaf1f5}
-button:focus-visible{outline:3px solid rgba(31,78,107,.3);outline-offset:2px}
-button:disabled{opacity:.45;cursor:not-allowed}
-.side{position:sticky;top:16px}.bar{display:none}
-.res{background:var(--navy);color:#fff;border-radius:12px;overflow:hidden}
-.res h2{margin:0;padding:14px 18px;font-size:15px;border-bottom:1px solid rgba(255,255,255,.14)}
-.hero{padding:18px;display:grid;grid-template-columns:1fr 1fr;gap:14px;border-bottom:1px solid rgba(255,255,255,.14)}
-.hero label{display:block;font-size:12px;opacity:.75}.hero b{display:block;font-size:28px;line-height:1.15;font-weight:700}
-.hero .flat b{color:var(--accent)}
-.rows{padding:6px 18px 14px}.rows div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.1)}
-.rows div:last-child{border:0}.rows span{opacity:.78}.rows b{font-variant-numeric:tabular-nums}
-.empty{padding:28px 18px;text-align:center;line-height:1.7}
-.empty b{display:block;margin-bottom:6px;font-size:15px}.empty ul{list-style:none;padding:0;margin:8px 0 0;opacity:.85}
-.warn{margin:0 18px 14px;padding:9px 12px;border-radius:8px;background:rgba(224,165,38,.18);border:1px solid rgba(224,165,38,.5);font-size:13px}
-.report{margin-top:16px;overflow:hidden}
-.rt{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line)}
-.rt h2{margin:0;font-size:17px;color:var(--navy)}
-.summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:14px 18px;background:var(--soft);border-bottom:1px solid var(--line)}
-.summary div{padding:8px 10px;background:#fff;border:1px solid var(--line);border-radius:8px;min-width:0}
-.summary span{display:block;font-size:12px;color:var(--mute)}.summary b{display:block;font-weight:600;overflow-wrap:anywhere}
-.tw{overflow:auto;max-height:70vh}
-table{border-collapse:separate;border-spacing:0;width:100%;min-width:1200px;font-size:13px;font-variant-numeric:tabular-nums}
-th{position:sticky;top:0;z-index:2;background:#e3edf2;color:#1d3d52;padding:10px 8px;border-bottom:1px solid #b9cdd8;font-weight:600;text-align:right}
-td{padding:8px;border-bottom:1px solid #edf1f4;text-align:right;white-space:nowrap}
-th:first-child,td:first-child{text-align:center;position:sticky;left:0;background:inherit}
-th:first-child{z-index:3;background:#e3edf2}td:first-child{background:#fff;font-weight:600}
-tbody tr:nth-child(even) td{background:#fafcfd}tbody tr:hover td{background:#eef6fa}
-td.d{text-align:center;color:var(--mute)}
-tfoot td{position:sticky;bottom:0;font-weight:700;background:#e2efe8;border-top:2px solid var(--ok)}
-tfoot td:first-child{background:#e2efe8}
-@page{size:A4 landscape;margin:8mm}
-@media print{body{background:#fff}.wrap{max-width:none;padding:0}header,.grid,.bar,.rt button{display:none}.report{border:0;margin:0}.summary{font-size:8px;padding:5px;gap:4px}.tw{max-height:none;overflow:visible}table{min-width:0;table-layout:fixed;font-size:7px}th{position:static;padding:3px 2px}td{padding:2px}th:first-child,td:first-child{position:static}thead{display:table-header-group}tr{page-break-inside:avoid}tfoot td{position:static}}
-@media(max-width:960px){.grid{grid-template-columns:1fr}.side{position:static}.summary{grid-template-columns:repeat(2,minmax(0,1fr))}body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
-.bar.on{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:20;gap:10px;justify-content:space-around;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));background:var(--navy);color:#fff;box-shadow:0 -4px 16px rgba(0,0,0,.18)}
-.bar div{text-align:center}.bar label{display:block;font-size:11px;opacity:.75}.bar b{font-size:19px}.bar .f b{color:var(--accent)}}
-@media(max-width:560px){.wrap{padding:12px}.inp input,.inp select{font-size:16px;height:46px}button{height:44px;flex:1 1 auto}fieldset{padding:14px}.actions{padding:12px 14px}.fg{grid-template-columns:1fr}.hero b{font-size:24px}.rt{flex-wrap:wrap}}
-</style></head><body><div class="wrap">
-<header><div><h1>Lease Payment Schedule</h1><p>คำนวณตารางผ่อนชำระและอัตราดอกเบี้ยแบบ Real time</p></div></header>
+:root {
+    --ink:#1c2b36;
+    --mute:#677a88;
+    --line:#dbe3e8;
+    --bg:#eff3f5;
+    --card:#fff;
+    --navy:#17394f;
+    --navy2:#1f4e6b;
+    --accent:#e0a526;
+    --ok:#2f7d5b;
+    --bad:#c0443f;
+    --soft:#f5f8fa;
+}
+
+* { box-sizing:border-box; }
+
+body {
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font:14px/1.5 'Noto Sans Thai',system-ui,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+}
+
+.wrap {
+    max-width:1480px;
+    margin:auto;
+    padding:20px;
+}
+
+header {
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    gap:12px;
+    flex-wrap:wrap;
+    margin-bottom:16px;
+}
+
+h1 {
+    margin:0;
+    font-size:22px;
+    font-weight:700;
+    color:var(--navy);
+}
+
+header p {
+    margin:2px 0 0;
+    color:var(--mute);
+    font-size:13px;
+}
+
+.grid {
+    display:grid;
+    grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);
+    gap:16px;
+    align-items:start;
+}
+
+.card {
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:12px;
+}
+
+.card>h2 {
+    margin:0;
+    padding:14px 18px;
+    font-size:15px;
+    border-bottom:1px solid var(--line);
+}
+
+fieldset {
+    border:0;
+    margin:0;
+    padding:16px 18px;
+    border-bottom:1px solid var(--line);
+}
+
+fieldset:last-of-type { border-bottom:0; }
+
+legend {
+    float:left;
+    width:100%;
+    padding:0 0 10px;
+    font-weight:700;
+    font-size:13px;
+    color:var(--navy2);
+}
+
+.fg {
+    clear:both;
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:12px 14px;
+}
+
+.field.full { grid-column:1/-1; }
+
+.field label {
+    display:block;
+    font-size:13px;
+    font-weight:600;
+    margin-bottom:4px;
+}
+
+.field label small {
+    font-weight:400;
+    color:var(--mute);
+    margin-left:4px;
+}
+
+.req {
+    color:var(--bad);
+    margin-left:2px;
+}
+
+.inp { position:relative; }
+
+.inp input,
+.inp select {
+    width:100%;
+    height:42px;
+    padding:0 12px;
+    border:1px solid #c5d1d9;
+    border-radius:8px;
+    background:#fff;
+    color:var(--ink);
+    font:inherit;
+    transition:border-color .15s,box-shadow .15s;
+}
+
+.inp input.n {
+    text-align:right;
+    padding-right:48px;
+    font-variant-numeric:tabular-nums;
+}
+
+.inp .sfx {
+    position:absolute;
+    right:12px;
+    top:21px;
+    transform:translateY(-50%);
+    font-size:12px;
+    color:var(--mute);
+    pointer-events:none;
+}
+
+.inp input::placeholder { color:#a3b1bb; }
+
+.inp input:hover,
+.inp select:hover { border-color:#8fa8b8; }
+
+.inp input:focus,
+.inp select:focus {
+    outline:0;
+    border-color:var(--navy2);
+    box-shadow:0 0 0 3px rgba(31,78,107,.18);
+}
+
+.inp input.invalid {
+    border-color:var(--bad);
+    background:#fff8f7;
+}
+
+.err {
+    display:none;
+    margin-top:3px;
+    font-size:12px;
+    color:var(--bad);
+}
+
+.inp input.invalid ~ .err { display:block; }
+
+.actions {
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    padding:14px 18px;
+    border-top:1px solid var(--line);
+    background:var(--soft);
+    border-radius:0 0 12px 12px;
+}
+
+button {
+    height:40px;
+    padding:0 16px;
+    border:1px solid var(--navy2);
+    border-radius:8px;
+    background:var(--navy2);
+    color:#fff;
+    font:600 14px 'Noto Sans Thai',sans-serif;
+    cursor:pointer;
+}
+
+button:hover { background:var(--navy); }
+
+button.ghost {
+    background:#fff;
+    color:var(--navy2);
+}
+
+button.ghost:hover { background:#eaf1f5; }
+
+button:focus-visible {
+    outline:3px solid rgba(31,78,107,.3);
+    outline-offset:2px;
+}
+
+button:disabled {
+    opacity:.45;
+    cursor:not-allowed;
+}
+
+.side {
+    position:sticky;
+    top:16px;
+}
+
+.bar { display:none; }
+
+.res {
+    background:var(--navy);
+    color:#fff;
+    border-radius:12px;
+    overflow:hidden;
+}
+
+.res h2 {
+    margin:0;
+    padding:14px 18px;
+    font-size:15px;
+    border-bottom:1px solid rgba(255,255,255,.14);
+}
+
+.hero {
+    padding:18px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:14px;
+    border-bottom:1px solid rgba(255,255,255,.14);
+}
+
+.hero label {
+    display:block;
+    font-size:12px;
+    opacity:.75;
+}
+
+.hero b {
+    display:block;
+    font-size:28px;
+    line-height:1.15;
+    font-weight:700;
+}
+
+.hero .flat b { color:var(--accent); }
+
+.rows { padding:6px 18px 14px; }
+
+.rows div {
+    display:flex;
+    justify-content:space-between;
+    gap:12px;
+    padding:8px 0;
+    border-bottom:1px solid rgba(255,255,255,.1);
+}
+
+.rows div:last-child { border:0; }
+.rows span { opacity:.78; }
+.rows b { font-variant-numeric:tabular-nums; }
+
+.empty {
+    padding:28px 18px;
+    text-align:center;
+    line-height:1.7;
+}
+
+.warn {
+    margin:0 18px 14px;
+    padding:9px 12px;
+    border-radius:8px;
+    background:rgba(224,165,38,.18);
+    border:1px solid rgba(224,165,38,.5);
+    font-size:13px;
+}
+
+.report {
+    margin-top:16px;
+    overflow:hidden;
+}
+
+.rt {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    padding:14px 18px;
+    border-bottom:1px solid var(--line);
+}
+
+.rt h2 {
+    margin:0;
+    font-size:17px;
+    color:var(--navy);
+}
+
+.summary {
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:8px;
+    padding:14px 18px;
+    background:var(--soft);
+    border-bottom:1px solid var(--line);
+}
+
+.summary div {
+    padding:8px 10px;
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:8px;
+    min-width:0;
+}
+
+.summary span {
+    display:block;
+    font-size:12px;
+    color:var(--mute);
+}
+
+.summary b {
+    display:block;
+    font-weight:600;
+    overflow-wrap:anywhere;
+}
+
+.tw {
+    overflow:auto;
+    max-height:70vh;
+}
+
+table {
+    border-collapse:separate;
+    border-spacing:0;
+    width:100%;
+    min-width:1200px;
+    font-size:13px;
+    font-variant-numeric:tabular-nums;
+}
+
+th {
+    position:sticky;
+    top:0;
+    z-index:2;
+    background:#e3edf2;
+    color:#1d3d52;
+    padding:10px 8px;
+    border-bottom:1px solid #b9cdd8;
+    font-weight:600;
+    text-align:right;
+}
+
+td {
+    padding:8px;
+    border-bottom:1px solid #edf1f4;
+    text-align:right;
+    white-space:nowrap;
+}
+
+th:first-child,
+td:first-child {
+    text-align:center;
+    position:sticky;
+    left:0;
+    background:inherit;
+}
+
+th:first-child {
+    z-index:3;
+    background:#e3edf2;
+}
+
+td:first-child {
+    background:#fff;
+    font-weight:600;
+}
+
+tbody tr:nth-child(even) td { background:#fafcfd; }
+tbody tr:hover td { background:#eef6fa; }
+
+td.d {
+    text-align:center;
+    color:var(--mute);
+}
+
+tfoot td {
+    position:sticky;
+    bottom:0;
+    font-weight:700;
+    background:#e2efe8;
+    border-top:2px solid var(--ok);
+}
+
+tfoot td:first-child { background:#e2efe8; }
+
+/* Separate PDF report is hidden on screen */
+.pdf-report { display:none; }
+
+/* =========================
+   PDF A4 PORTRAIT
+========================= */
+
+@page {
+    size:A4 portrait;
+    margin:10mm;
+}
+
+@media print {
+
+    html,body {
+        margin:0 !important;
+        padding:0 !important;
+        background:#fff !important;
+        -webkit-print-color-adjust:exact;
+        print-color-adjust:exact;
+    }
+
+    .wrap,
+    .bar {
+        display:none !important;
+    }
+
+    .pdf-report {
+        display:block !important;
+        color:#1c2b36;
+        font:9pt/1.4 'Noto Sans Thai',Tahoma,sans-serif;
+    }
+
+    .pdf-title {
+        font-size:17pt;
+        font-weight:700;
+        color:#17394f;
+        margin-bottom:3mm;
+    }
+
+    .pdf-subtitle {
+        color:#677a88;
+        font-size:8pt;
+        margin-bottom:6mm;
+    }
+
+    .pdf-info {
+        display:grid;
+        grid-template-columns:1fr 1fr;
+        gap:2mm 6mm;
+        margin-bottom:5mm;
+    }
+
+    .pdf-info div {
+        padding:2mm 0;
+        border-bottom:1px solid #dbe3e8;
+        overflow-wrap:anywhere;
+    }
+
+    .pdf-info span {
+        display:block;
+        color:#677a88;
+        font-size:7pt;
+    }
+
+    .pdf-info b {
+        font-size:9pt;
+    }
+
+    .pdf-heading {
+        font-size:11pt;
+        color:#17394f;
+        border-bottom:2px solid #17394f;
+        padding-bottom:2mm;
+        margin:5mm 0 3mm;
+        break-after:avoid;
+    }
+
+    .pdf-table {
+        width:100%;
+        min-width:0;
+        table-layout:fixed;
+        border-collapse:collapse;
+        font-size:8pt;
+    }
+
+    .pdf-table th,
+    .pdf-table td {
+        position:static !important;
+        border:1px solid #dbe3e8;
+        padding:1.7mm 1mm;
+        font-size:8pt;
+        white-space:normal;
+        text-align:right;
+    }
+
+    .pdf-table th {
+        background:#e3edf2 !important;
+        color:#17394f;
+        font-weight:700;
+    }
+
+    .pdf-table th:first-child,
+    .pdf-table td:first-child {
+        width:7%;
+        text-align:center;
+    }
+
+    .pdf-table thead {
+        display:table-header-group;
+    }
+
+    .pdf-table tr {
+        break-inside:avoid;
+        page-break-inside:avoid;
+    }
+
+    .pdf-table tfoot td {
+        background:#e2efe8 !important;
+        font-weight:700;
+    }
+
+    .pdf-page-break {
+        break-before:page;
+        page-break-before:always;
+    }
+
+    .pdf-note {
+        margin-top:5mm;
+        color:#677a88;
+        font-size:7pt;
+    }
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:960px) {
+
+    .grid { grid-template-columns:1fr; }
+    .side { position:static; }
+
+    .summary {
+        grid-template-columns:repeat(2,minmax(0,1fr));
+    }
+
+    body {
+        padding-bottom:calc(76px + env(safe-area-inset-bottom,0px));
+    }
+
+    .bar.on {
+        display:flex;
+        position:fixed;
+        left:0;
+        right:0;
+        bottom:0;
+        z-index:20;
+        gap:10px;
+        justify-content:space-around;
+        padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));
+        background:var(--navy);
+        color:#fff;
+        box-shadow:0 -4px 16px rgba(0,0,0,.18);
+    }
+
+    .bar div { text-align:center; }
+    .bar label { display:block;font-size:11px;opacity:.75; }
+    .bar b { font-size:19px; }
+    .bar .f b { color:var(--accent); }
+}
+
+@media(max-width:560px) {
+
+    .wrap { padding:12px; }
+
+    .inp input,
+    .inp select {
+        font-size:16px;
+        height:46px;
+    }
+
+    button {
+        height:44px;
+        flex:1 1 auto;
+    }
+
+    fieldset { padding:14px; }
+    .actions { padding:12px 14px; }
+    .fg { grid-template-columns:1fr; }
+    .hero b { font-size:24px; }
+    .rt { flex-wrap:wrap; }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="wrap">
+
+<header>
+    <div>
+        <h1>Lease Payment Schedule</h1>
+        <p>คำนวณตารางผ่อนชำระและอัตราดอกเบี้ยแบบ Real time</p>
+    </div>
+</header>
+
 <div class="grid">
-<section class="card"><h2>ข้อมูลสำหรับคำนวณ</h2><form id="form" onsubmit="return false" novalidate></form>
-<div class="actions"><button class="ghost" onclick="window.print()">พิมพ์ A4 / PDF</button><button class="ghost" id="csvBtn" onclick="exportCsv()" disabled>ดาวน์โหลด CSV</button><button class="ghost" onclick="clearForm()">ล้างข้อมูล</button></div></section>
-<aside class="side"><div class="res"><h2>ผลการคำนวณ</h2><div id="results"></div></div></aside>
+
+<section class="card">
+
+    <h2>ข้อมูลสำหรับคำนวณ</h2>
+
+    <form id="form" onsubmit="return false" novalidate></form>
+
+    <div class="actions">
+        <button class="ghost" type="button" onclick="printReport()">
+            พิมพ์ A4 / PDF
+        </button>
+
+        <button class="ghost" type="button" id="csvBtn"
+                onclick="exportCsv()" disabled>
+            ดาวน์โหลด CSV
+        </button>
+
+        <button class="ghost" type="button" onclick="clearForm()">
+            ล้างข้อมูล
+        </button>
+    </div>
+
+</section>
+
+<aside class="side">
+    <div class="res">
+        <h2>ผลการคำนวณ</h2>
+        <div id="results"></div>
+    </div>
+</aside>
+
 </div>
-<section class="card report"><div class="rt"><h2>Lease Payment Report</h2></div><div class="summary" id="summary"></div>
-<div class="tw"><table><thead><tr><th>No.</th><th>From Date</th><th>To Date</th><th>Payment Due Date</th><th>Monthly Lease<br>(Ex VAT)</th><th>Other Cost<br>(Ex VAT)</th><th>Opening Principal<br>(Ex VAT)</th><th>Payment<br>(Ex VAT)</th><th>Interest<br>(Ex VAT)</th><th>Principal<br>(Ex VAT)</th><th>Principal Balance<br>(Ex VAT)</th></tr></thead><tbody id="schedule"></tbody><tfoot id="totals"></tfoot></table></div></section>
+
+<section class="card report">
+
+    <div class="rt">
+        <h2>Lease Payment Report</h2>
+    </div>
+
+    <div class="summary" id="summary"></div>
+
+    <div class="tw">
+        <table>
+            <thead>
+                <tr>
+                    <th>No.</th>
+                    <th>From Date</th>
+                    <th>To Date</th>
+                    <th>Payment Due Date</th>
+                    <th>Monthly Lease<br>(Ex VAT)</th>
+                    <th>Other Cost<br>(Ex VAT)</th>
+                    <th>Opening Principal<br>(Ex VAT)</th>
+                    <th>Payment<br>(Ex VAT)</th>
+                    <th>Interest<br>(Ex VAT)</th>
+                    <th>Principal<br>(Ex VAT)</th>
+                    <th>Principal Balance<br>(Ex VAT)</th>
+                </tr>
+            </thead>
+
+            <tbody id="schedule"></tbody>
+            <tfoot id="totals"></tfoot>
+        </table>
+    </div>
+
+</section>
+
 </div>
+
 <div class="bar" id="bar"></div>
+
+<!-- Separate A4 Portrait PDF Layout -->
+<article class="pdf-report" id="pdfReport"></article>
+
 <script>
-const $=id=>document.getElementById(id);
-const groups=[
-['ข้อมูลสัญญา',[['customer','ลูกค้า','Customer','text','เช่น บริษัท เอ พี เมดิคอล จำกัด','',1],['model','ยี่ห้อ / รุ่นรถ','Brand / Model','text','เช่น Toyota Vellfire 2.5 Hybrid'],['contract','เลขที่สัญญา','Contract No.','text','เช่น 71467'],['start','วันที่เริ่มสัญญา','Start Date','date','','',0,1]]],
-['ราคาและค่างวด',[['price','ราคารถ (รวม VAT)','Car Price','num','เช่น 3,890,000','บาท',0,1],['deposit','เงินดาวน์ (รวม VAT)','Deposit','num','เช่น 890,000','บาท'],['payment','ค่าเช่าต่อเดือน (รวม VAT)','Monthly Lease','num','เช่น 58,975','บาท',0,1],['months','ระยะเวลาสัญญา','Period','num','เช่น 60','งวด',0,1],['vat','อัตรา VAT','VAT','num','7','%']]],
-['เงื่อนไขการชำระ',[['paymentDate','วันครบกำหนดงวดแรก','First Payment Date','date','','',0,1],['type','ประเภทการชำระ','Payment Type','select'],['balloon','Balloon (ไม่รวม VAT)','Balloon','num','0','บาท'],['other','ค่าใช้จ่ายอื่น/เดือน (ไม่รวม VAT)','Other Cost','num','0','บาท']]]];
-const req=new Set(),touched=new Set(),labels={};
-function build(){
- $('form').innerHTML=groups.map(([g,fs])=>`<fieldset><legend>${g}</legend><div class="fg">${fs.map(([id,l,en,t,p,sfx,full,r])=>{
-  if(r)req.add(id);labels[id]=l;
-  const inner=t==='select'?`<select id="${id}"><option value="advance">ต้นงวด (Advance)</option><option value="arrear">ปลายงวด (Arrear)</option></select>`
-   :`<input id="${id}" ${t==='date'?'type="date"':t==='num'?'class="n" inputmode="decimal" autocomplete="off"':'type="text"'} placeholder="${p||''}">${sfx?`<span class="sfx">${sfx}</span>`:''}`;
-  return `<div class="field${full?' full':''}"><label for="${id}">${l}${r?'<span class="req">*</span>':''}<small>${en}</small></label><div class="inp">${inner}<div class="err" id="e_${id}">กรุณากรอก${l}</div></div></div>`}).join('')}</div></fieldset>`).join('');
- $('vat').value='7';$('months').value='60';$('type').value='advance';
- document.querySelectorAll('#form input,#form select').forEach(e=>{
-  e.addEventListener('input',()=>{dirty=true;if(e.classList.contains('n'))liveFormat(e);refresh()});
-  e.addEventListener('change',()=>{dirty=true;touched.add(e.id);refresh()});
-  e.addEventListener('blur',()=>{touched.add(e.id);if(e.classList.contains('n'))formatInput(e);refresh()});
- });
- refresh()}
-function raw(id){return $(id).value}function num(id){return Number(raw(id).replace(/,/g,''))||0}
-function money(x){return isFinite(x)?x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):'-'}
-function pct(x){return isFinite(x)?(x*100).toFixed(2)+'%':'-'}
-function liveFormat(e){const v=e.value,pos=e.selectionStart??v.length;
- let n=v.slice(0,pos).replace(/[^\d.]/g,'').length,c=v.replace(/[^\d.]/g,'');const i=c.indexOf('.');
- if(i>-1)c=c.slice(0,i+1)+c.slice(i+1).replace(/\./g,'');
- let [a,b]=c.split('.');a=a.replace(/^0+(?=\d)/,'').replace(/\B(?=(\d{3})+(?!\d))/g,',');
- const out=b===undefined?a:a+'.'+b.slice(0,2);
- if(out===v)return;e.value=out;
- let k=0,p=0;for(;p<out.length&&k<n;p++)if(out[p]!==',')k++;
- try{e.setSelectionRange(p,p)}catch(_){}}
-function formatInput(e){let x=e.value.replace(/,/g,'');if(x!==''&&!isNaN(x))e.value=Number(x).toLocaleString('en-US',{maximumFractionDigits:2})}
-function addM(s,m){let d=new Date(s+'T00:00:00'),day=d.getDate();d.setDate(1);d.setMonth(d.getMonth()+m);d.setDate(Math.min(day,new Date(d.getFullYear(),d.getMonth()+1,0).getDate()));return d}
-function fd(d){return d.toLocaleDateString('en-GB')}
-function npv(r,pv,pmt,n,type,b){let z=-pv;for(let k=1;k<=n;k++)z+=pmt/(1+r)**(type==='advance'?k-1:k);return z+b/(1+r)**(type==='advance'?n-1:n)}
-function solve(pv,pmt,n,type,b){let lo=-.99,hi=1;for(let i=0;i<180;i++){let m=(lo+hi)/2;if(npv(m,pv,pmt,n,type,b)>0)lo=m;else hi=m}return(lo+hi)/2}
-let timer,lastRows=[],dirty=false;
-function refresh(){const bad=num('price')>0&&num('deposit')>=num('price');
- document.querySelectorAll('#form input,#form select').forEach(e=>{const miss=req.has(e.id)&&(dirty||touched.has(e.id))&&(e.value===''||(e.classList.contains('n')&&!num(e.id)));
-  const dep=e.id==='deposit'&&bad;e.classList.toggle('invalid',miss||dep);
-  const m=$('e_'+e.id);if(m)m.textContent=dep?'เงินดาวน์ต้องน้อยกว่าราคารถ':'กรุณากรอก'+labels[e.id]});clearTimeout(timer);timer=setTimeout(calc,60)}
-function clearForm(){if(!confirm('ล้างข้อมูลทั้งหมดใช่ไหม?'))return;document.querySelectorAll('#form input').forEach(e=>e.value='');touched.clear();dirty=false;$('vat').value='7';$('months').value='60';$('type').value='advance';refresh()}
-function empty(msg){$('bar').className='bar';$('results').innerHTML=msg;$('summary').innerHTML=$('schedule').innerHTML=$('totals').innerHTML='';lastRows=[];$('csvBtn').disabled=true}
-function calc(){
- const miss=[...req].filter(id=>!raw(id)||(['months','price','payment'].includes(id)&&!num(id)));
- if(miss.length){empty(`<div class="empty">กรอกช่องที่มี <b style="display:inline;color:var(--accent)">*</b> ให้ครบ<br>ผลจะแสดงที่นี่ทันที</div>`);return}
- let n=Math.min(120,Math.max(1,Math.round(num('months')))),vatRate=num('vat')/100,finance=num('price')-num('deposit');
- if(finance<=0){empty(`<div class="empty">ตรวจสอบเงินดาวน์ที่ช่องด้านซ้าย</div>`);return}
- let pv=finance/(1+vatRate),pmt=num('payment')/(1+vatRate),type=raw('type'),balloon=num('balloon'),r=solve(pv,pmt,n,type,balloon),flat=((pmt*n)+balloon-pv)/pv/(n/12),bal=pv,rows=[],sumI=0,sumP=0;
- for(let k=1;k<=n;k++){let fr=addM(raw('start'),k-1),to=addM(raw('start'),k);to.setDate(to.getDate()-1);let due=addM(raw('paymentDate'),k-1),interest=(type==='advance'&&k===1)?0:bal*r,pp=Math.min(bal,pmt-interest);if(k===n&&balloon>0)pp=Math.max(0,bal-balloon);let close=Math.max(0,bal-pp);rows.push([k,fd(fr),fd(to),fd(due),pmt,num('other'),bal,pmt,interest,pp,close]);sumI+=interest;sumP+=pp;bal=close}
- let annual=r*12,note=num('months')>120?'<div class="warn">ระบบคำนวณสูงสุด 120 งวด</div>':'';
- $('results').innerHTML=`<div class="hero"><div><label>Effective Rate</label><b>${pct(annual)}</b></div><div class="flat"><label>Flat Rate / ปี</label><b>${pct(flat)}</b></div></div>${note}<div class="rows">${[['Finance Amount (รวม VAT)',money(finance)],['Principal (Ex VAT)',money(pv)],['Payment (Ex VAT)',money(pmt)],['Monthly IRR / RATE',pct(r)],['Total Interest (Ex VAT)',money(sumI)],['Total Principal (Ex VAT)',money(sumP)],['Ending Balance (Ex VAT)',money(bal)]].map(x=>`<div><span>${x[0]}</span><b>${x[1]}</b></div>`).join('')}</div>`;
- $('summary').innerHTML=[['Customer',raw('customer')||'-'],['Brand / Model',raw('model')||'-'],['Contract No.',raw('contract')||'-'],['Contract Period',n+' Months'],['Car Price',money(num('price'))+' Baht'],['Deposit',money(num('deposit'))+' Baht'],['Monthly Lease Payment',money(num('payment'))+' Baht'],['Payment Type',type==='advance'?'ต้นงวด (Advance)':'ปลายงวด (Arrear)'],['Effective Rate',pct(annual)],['Flat Rate',pct(flat)],['Principal',money(pv)+' (Ex VAT)']].map(x=>`<div><span>${x[0]}</span><b>${x[1]}</b></div>`).join('');
- $('schedule').innerHTML=rows.map(a=>`<tr>${a.map((x,i)=>`<td class="${i>0&&i<4?'d':''}">${i>3?money(x):x}</td>`).join('')}</tr>`).join('');
- $('totals').innerHTML=`<tr><td colspan="8" style="text-align:left">Total</td><td>${money(sumI)}</td><td>${money(sumP)}</td><td>${money(bal)}</td></tr>`;
- lastRows=rows;$('csvBtn').disabled=false;$('bar').className='bar on';$('bar').innerHTML=`<div><label>Effective Rate</label><b>${pct(annual)}</b></div><div class="f"><label>Flat Rate / ปี</label><b>${pct(flat)}</b></div><div><label>Payment (Ex VAT)</label><b>${money(pmt)}</b></div>`}
-function exportCsv(){if(!lastRows.length)return;const h=['No.','From Date','To Date','Payment Due Date','Monthly Lease','Other Cost','Opening Principal','Payment','Interest','Principal','Principal Balance'];
- const csv='\ufeff'+[h,...lastRows.map(r=>r.map((x,i)=>i>3?Number(x).toFixed(2):x))].map(r=>r.join(',')).join('\n');
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='lease-schedule'+(raw('contract')?'-'+raw('contract'):'')+'.csv';a.click();URL.revokeObjectURL(a.href)}
+
+const $ = id => document.getElementById(id);
+
+const groups = [
+
+    ['ข้อมูลสัญญา', [
+        ['customer','ลูกค้า','Customer','text',
+         'เช่น บริษัท เอ พี เมดิคอล จำกัด','',1],
+
+        ['model','ยี่ห้อ / รุ่นรถ','Brand / Model','text',
+         'เช่น Toyota Vellfire 2.5 Hybrid'],
+
+        ['contract','เลขที่สัญญา','Contract No.','text',
+         'เช่น 71467'],
+
+        ['start','วันที่เริ่มสัญญา','Start Date','date',
+         '','',0,1]
+    ]],
+
+    ['ราคาและค่างวด', [
+        ['price','ราคารถ (รวม VAT)','Car Price','num',
+         'เช่น 3,890,000','บาท',0,1],
+
+        ['deposit','เงินดาวน์ (รวม VAT)','Deposit','num',
+         'เช่น 890,000','บาท'],
+
+        ['payment','ค่าเช่าต่อเดือน (รวม VAT)','Monthly Lease','num',
+         'เช่น 58,975','บาท',0,1],
+
+        ['months','ระยะเวลาสัญญา','Period','num',
+         'เช่น 60','งวด',0,1],
+
+        ['vat','อัตรา VAT','VAT','num',
+         '7','%']
+    ]],
+
+    ['เงื่อนไขการชำระ', [
+        ['paymentDate','วันครบกำหนดงวดแรก','First Payment Date',
+         'date','','',0,1],
+
+        ['type','ประเภทการชำระ','Payment Type','select'],
+
+        ['balloon','Balloon (ไม่รวม VAT)','Balloon','num',
+         '0','บาท'],
+
+        ['other','ค่าใช้จ่ายอื่น/เดือน (ไม่รวม VAT)',
+         'Other Cost','num','0','บาท']
+    ]]
+];
+
+const req = new Set();
+const touched = new Set();
+const labels = {};
+
+let timer;
+let lastRows = [];
+let lastCalc = null;
+let dirty = false;
+
+/* =========================
+   BUILD INPUT
+========================= */
+
+function build() {
+
+    $('form').innerHTML = groups.map(([g,fs]) => `
+
+        <fieldset>
+            <legend>${g}</legend>
+
+            <div class="fg">
+
+            ${fs.map(([id,l,en,t,p,sfx,full,r]) => {
+
+                if(r) req.add(id);
+                labels[id] = l;
+
+                const inner = t === 'select'
+
+                ? `<select id="${id}">
+                    <option value="advance">ต้นงวด (Advance)</option>
+                    <option value="arrear">ปลายงวด (Arrear)</option>
+                   </select>`
+
+                : `<input id="${id}"
+                    ${t === 'date'
+                        ? 'type="date"'
+                        : t === 'num'
+                        ? 'class="n" inputmode="decimal" autocomplete="off"'
+                        : 'type="text"'}
+                    placeholder="${p || ''}">
+
+                    ${sfx
+                        ? `<span class="sfx">${sfx}</span>`
+                        : ''}`;
+
+                return `
+                <div class="field${full ? ' full' : ''}">
+                    <label for="${id}">
+                        ${l}
+                        ${r ? '<span class="req">*</span>' : ''}
+                        <small>${en}</small>
+                    </label>
+
+                    <div class="inp">
+                        ${inner}
+                        <div class="err" id="e_${id}">
+                            กรุณากรอก${l}
+                        </div>
+                    </div>
+                </div>`;
+
+            }).join('')}
+
+            </div>
+        </fieldset>
+
+    `).join('');
+
+    $('vat').value = '7';
+    $('months').value = '60';
+    $('type').value = 'advance';
+
+    document.querySelectorAll('#form input,#form select')
+        .forEach(e => {
+
+            e.addEventListener('input', () => {
+
+                dirty = true;
+
+                if(e.classList.contains('n')) {
+                    liveFormat(e);
+                }
+
+                refresh();
+            });
+
+            e.addEventListener('change', () => {
+                dirty = true;
+                touched.add(e.id);
+                refresh();
+            });
+
+            e.addEventListener('blur', () => {
+
+                touched.add(e.id);
+
+                if(e.classList.contains('n')) {
+                    formatInput(e);
+                }
+
+                refresh();
+            });
+
+        });
+
+    refresh();
+}
+
+/* =========================
+   NUMBER FORMATTING
+========================= */
+
+function raw(id) {
+    return $(id).value;
+}
+
+function num(id) {
+    return Number(raw(id).replace(/,/g,'')) || 0;
+}
+
+function money(x) {
+    return Number.isFinite(x)
+        ? x.toLocaleString('en-US',{
+            minimumFractionDigits:2,
+            maximumFractionDigits:2
+        })
+        : '-';
+}
+
+function pct(x) {
+    return Number.isFinite(x)
+        ? (x * 100).toFixed(2) + '%'
+        : '-';
+}
+
+/*
+   Format comma while typing.
+   Preserve cursor position, including decimal point.
+*/
+function liveFormat(e) {
+
+    const original = e.value;
+    const cursor = e.selectionStart ?? original.length;
+
+    const prefix = original.slice(0,cursor);
+
+    // Clean invalid characters
+    let clean = original.replace(/[^\d.]/g,'');
+
+    // Keep only first decimal point
+    const dot = clean.indexOf('.');
+
+    if(dot !== -1) {
+        clean =
+            clean.slice(0,dot + 1) +
+            clean.slice(dot + 1).replace(/\./g,'');
+    }
+
+    let [integer,decimal] = clean.split('.');
+
+    integer = integer.replace(/^0+(?=\d)/,'');
+
+    // Add thousand separators
+    integer = integer.replace(
+        /\B(?=(\d{3})+(?!\d))/g,
+        ','
+    );
+
+    const formatted = decimal === undefined
+        ? integer
+        : integer + '.' + decimal.slice(0,2);
+
+    // Count meaningful characters before cursor
+    const meaningful = prefix.replace(/[^\d.]/g,'');
+    const count = meaningful.length;
+
+    e.value = formatted;
+
+    let pos = 0;
+    let seen = 0;
+
+    while(pos < formatted.length && seen < count) {
+
+        if(/[\d.]/.test(formatted[pos])) {
+            seen++;
+        }
+
+        pos++;
+    }
+
+    e.setSelectionRange(pos,pos);
+}
+
+function formatInput(e) {
+
+    const value = e.value.replace(/,/g,'');
+
+    if(value === '' || !Number.isFinite(Number(value))) {
+        return;
+    }
+
+    e.value = Number(value).toLocaleString('en-US',{
+        maximumFractionDigits:2
+    });
+}
+
+/* =========================
+   DATE / FINANCE
+========================= */
+
+function addM(s,m) {
+
+    const d = new Date(s + 'T00:00:00');
+    const day = d.getDate();
+
+    d.setDate(1);
+    d.setMonth(d.getMonth() + m);
+
+    d.setDate(Math.min(
+        day,
+        new Date(
+            d.getFullYear(),
+            d.getMonth() + 1,
+            0
+        ).getDate()
+    ));
+
+    return d;
+}
+
+function fd(d) {
+    return d.toLocaleDateString('en-GB');
+}
+
+function npv(r,pv,pmt,n,type,b) {
+
+    let z = -pv;
+
+    for(let k=1;k<=n;k++) {
+
+        z += pmt / (1+r) **
+            (type === 'advance' ? k-1 : k);
+    }
+
+    return z + b / (1+r) **
+        (type === 'advance' ? n-1 : n);
+}
+
+function solve(pv,pmt,n,type,b) {
+
+    let lo = -.99;
+    let hi = 1;
+
+    for(let i=0;i<180;i++) {
+
+        const m = (lo+hi)/2;
+
+        if(npv(m,pv,pmt,n,type,b)>0) {
+            lo = m;
+        } else {
+            hi = m;
+        }
+    }
+
+    return (lo+hi)/2;
+}
+
+/* =========================
+   VALIDATION
+========================= */
+
+function refresh() {
+
+    const bad =
+        num('price') > 0 &&
+        num('deposit') >= num('price');
+
+    document.querySelectorAll('#form input,#form select')
+        .forEach(e => {
+
+            const miss =
+                req.has(e.id) &&
+                (dirty || touched.has(e.id)) &&
+                (
+                    e.value === '' ||
+                    (
+                        e.classList.contains('n') &&
+                        !num(e.id)
+                    )
+                );
+
+            const dep = e.id === 'deposit' && bad;
+
+            e.classList.toggle('invalid',miss || dep);
+
+            const m = $('e_' + e.id);
+
+            if(m) {
+                m.textContent = dep
+                    ? 'เงินดาวน์ต้องน้อยกว่าราคารถ'
+                    : 'กรุณากรอก' + labels[e.id];
+            }
+        });
+
+    clearTimeout(timer);
+
+    timer = setTimeout(calc,60);
+}
+
+function clearForm() {
+
+    if(!confirm('ล้างข้อมูลทั้งหมดใช่ไหม?')) {
+        return;
+    }
+
+    document.querySelectorAll('#form input')
+        .forEach(e => e.value = '');
+
+    touched.clear();
+    dirty = false;
+
+    $('vat').value = '7';
+    $('months').value = '60';
+    $('type').value = 'advance';
+
+    refresh();
+}
+
+function empty(msg) {
+
+    $('bar').className = 'bar';
+    $('results').innerHTML = msg;
+
+    $('summary').innerHTML = '';
+    $('schedule').innerHTML = '';
+    $('totals').innerHTML = '';
+    $('pdfReport').innerHTML = '';
+
+    lastRows = [];
+    lastCalc = null;
+
+    $('csvBtn').disabled = true;
+}
+
+/* =========================
+   CALCULATION
+========================= */
+
+function calc() {
+
+    const miss = [...req].filter(id =>
+        !raw(id) ||
+        (
+            ['months','price','payment'].includes(id) &&
+            !num(id)
+        )
+    );
+
+    if(miss.length) {
+
+        empty(`
+            <div class="empty">
+                กรอกช่องที่มี
+                <b style="display:inline;color:var(--accent)">*</b>
+                ให้ครบ<br>
+                ผลจะแสดงที่นี่ทันที
+            </div>
+        `);
+
+        return;
+    }
+
+    const n = Math.min(
+        120,
+        Math.max(1,Math.round(num('months')))
+    );
+
+    const vatRate = num('vat') / 100;
+
+    const finance =
+        num('price') - num('deposit');
+
+    if(finance <= 0) {
+
+        empty(`
+            <div class="empty">
+                ตรวจสอบเงินดาวน์ที่ช่องด้านซ้าย
+            </div>
+        `);
+
+        return;
+    }
+
+    const pv = finance / (1+vatRate);
+    const pmt = num('payment') / (1+vatRate);
+    const type = raw('type');
+    const balloon = num('balloon');
+
+    const r = solve(
+        pv,pmt,n,type,balloon
+    );
+
+    const flat =
+        ((pmt*n)+balloon-pv) /
+        pv /
+        (n/12);
+
+    let bal = pv;
+
+    const rows = [];
+
+    let sumI = 0;
+    let sumP = 0;
+
+    for(let k=1;k<=n;k++) {
+
+        const fr = addM(raw('start'),k-1);
+
+        const to = addM(raw('start'),k);
+        to.setDate(to.getDate()-1);
+
+        const due = addM(raw('paymentDate'),k-1);
+
+        const interest =
+            (type === 'advance' && k === 1)
+                ? 0
+                : bal*r;
+
+        let pp = Math.min(
+            bal,
+            pmt-interest
+        );
+
+        if(k === n && balloon > 0) {
+            pp = Math.max(0,bal-balloon);
+        }
+
+        const close = Math.max(0,bal-pp);
+
+        rows.push([
+            k,
+            fd(fr),
+            fd(to),
+            fd(due),
+            pmt,
+            num('other'),
+            bal,
+            pmt,
+            interest,
+            pp,
+            close
+        ]);
+
+        sumI += interest;
+        sumP += pp;
+
+        bal = close;
+    }
+
+    const annual = r*12;
+
+    lastRows = rows;
+
+    lastCalc = {
+        n,finance,pv,pmt,type,
+        balloon,r,flat,annual,
+        sumI,sumP,bal
+    };
+
+    renderResults(lastCalc);
+    renderSchedule(rows,lastCalc);
+    renderPdf(rows,lastCalc);
+
+    $('csvBtn').disabled = false;
+
+    $('bar').className = 'bar on';
+
+    $('bar').innerHTML = `
+        <div>
+            <label>Effective Rate</label>
+            <b>${pct(annual)}</b>
+        </div>
+
+        <div class="f">
+            <label>Flat Rate / ปี</label>
+            <b>${pct(flat)}</b>
+        </div>
+
+        <div>
+            <label>Payment (Ex VAT)</label>
+            <b>${money(pmt)}</b>
+        </div>
+    `;
+}
+
+/* =========================
+   SCREEN RESULTS
+========================= */
+
+function renderResults(c) {
+
+    const note = num('months') > 120
+        ? '<div class="warn">ระบบคำนวณสูงสุด 120 งวด</div>'
+        : '';
+
+    $('results').innerHTML = `
+
+        <div class="hero">
+
+            <div>
+                <label>Effective Rate</label>
+                <b>${pct(c.annual)}</b>
+            </div>
+
+            <div class="flat">
+                <label>Flat Rate / ปี</label>
+                <b>${pct(c.flat)}</b>
+            </div>
+
+        </div>
+
+        ${note}
+
+        <div class="rows">
+
+            ${[
+                ['Finance Amount (รวม VAT)',money(c.finance)],
+                ['Principal (Ex VAT)',money(c.pv)],
+                ['Payment (Ex VAT)',money(c.pmt)],
+                ['Monthly IRR / RATE',pct(c.r)],
+                ['Total Interest (Ex VAT)',money(c.sumI)],
+                ['Total Principal (Ex VAT)',money(c.sumP)],
+                ['Ending Balance (Ex VAT)',money(c.bal)]
+            ].map(x => `
+                <div>
+                    <span>${x[0]}</span>
+                    <b>${x[1]}</b>
+                </div>
+            `).join('')}
+
+        </div>
+    `;
+}
+
+function escapeHtml(value) {
+
+    return String(value ?? '')
+        .replace(/&/g,'&amp;')
+        .replace(/</g,'&lt;')
+        .replace(/>/g,'&gt;')
+        .replace(/"/g,'&quot;');
+}
+
+function renderSchedule(rows,c) {
+
+    const summaryData = [
+        ['Customer',raw('customer') || '-'],
+        ['Brand / Model',raw('model') || '-'],
+        ['Contract No.',raw('contract') || '-'],
+        ['Contract Period',c.n+' Months'],
+        ['Car Price',money(num('price'))+' Baht'],
+        ['Deposit',money(num('deposit'))+' Baht'],
+        ['Monthly Lease Payment',money(num('payment'))+' Baht'],
+        ['Payment Type',
+            c.type === 'advance'
+                ? 'ต้นงวด (Advance)'
+                : 'ปลายงวด (Arrear)'
+        ],
+        ['Effective Rate',pct(c.annual)],
+        ['Flat Rate',pct(c.flat)],
+        ['Principal',money(c.pv)+' (Ex VAT)']
+    ];
+
+    $('summary').innerHTML = summaryData.map(x => `
+        <div>
+            <span>${x[0]}</span>
+            <b>${escapeHtml(x[1])}</b>
+        </div>
+    `).join('');
+
+    $('schedule').innerHTML = rows.map(a => `
+
+        <tr>
+            ${a.map((x,i) => `
+                <td class="${i>0 && i<4 ? 'd' : ''}">
+                    ${i>3 ? money(x) : x}
+                </td>
+            `).join('')}
+        </tr>
+
+    `).join('');
+
+    $('totals').innerHTML = `
+        <tr>
+            <td colspan="8" style="text-align:left">Total</td>
+            <td>${money(c.sumI)}</td>
+            <td>${money(c.sumP)}</td>
+            <td>${money(c.bal)}</td>
+        </tr>
+    `;
+}
+
+/* =========================
+   SEPARATE PDF REPORT
+========================= */
+
+function renderPdf(rows,c) {
+
+    const info = [
+        ['Customer',raw('customer') || '-'],
+        ['Brand / Model',raw('model') || '-'],
+        ['Contract No.',raw('contract') || '-'],
+        ['Contract Period',c.n+' Months'],
+        ['Start Date',raw('start')],
+        ['First Payment Date',raw('paymentDate')],
+        ['Car Price (Incl. VAT)',money(num('price'))],
+        ['Deposit (Incl. VAT)',money(num('deposit'))],
+        ['Monthly Payment (Incl. VAT)',money(num('payment'))],
+        ['Payment Type',
+            c.type === 'advance' ? 'Advance' : 'Arrear'
+        ],
+        ['Monthly RATE',pct(c.r)],
+        ['Annual Rate',pct(c.annual)],
+        ['Flat Rate',pct(c.flat)],
+        ['Total Interest',money(c.sumI)],
+        ['Total Principal',money(c.sumP)],
+        ['Ending Balance',money(c.bal)]
+    ];
+
+    const pdfInfo = info.map(x => `
+        <div>
+            <span>${x[0]}</span>
+            <b>${escapeHtml(x[1])}</b>
+        </div>
+    `).join('');
+
+    function makeTable(title,headers,indices,footer='') {
+
+        return `
+            <h2 class="pdf-heading">${title}</h2>
+
+            <table class="pdf-table">
+
+                <thead>
+                    <tr>
+                        ${headers.map(h => `
+                            <th>${h}</th>
+                        `).join('')}
+                    </tr>
+                </thead>
+
+                <tbody>
+                    ${rows.map(row => `
+                        <tr>
+                            ${indices.map(i => `
+                                <td>
+                                    ${i>3 ? money(row[i]) : row[i]}
+                                </td>
+                            `).join('')}
+                        </tr>
+                    `).join('')}
+                </tbody>
+
+                ${footer}
+
+            </table>
+        `;
+    }
+
+    const paymentTable = makeTable(
+        '01 / Payment Dates & Rental',
+        [
+            'No.',
+            'From Date',
+            'To Date',
+            'Due Date',
+            'Lease Ex VAT',
+            'Other Cost'
+        ],
+        [0,1,2,3,4,5]
+    );
+
+    const financialFooter = `
+        <tfoot>
+            <tr>
+                <td colspan="3">Total</td>
+                <td>${money(c.sumI)}</td>
+                <td>${money(c.sumP)}</td>
+                <td>${money(c.bal)}</td>
+            </tr>
+        </tfoot>
+    `;
+
+    const financialTable = makeTable(
+        '02 / Principal & Interest Breakdown',
+        [
+            'No.',
+            'Opening Principal',
+            'Payment Ex VAT',
+            'Interest Ex VAT',
+            'Principal Ex VAT',
+            'Closing Balance'
+        ],
+        [0,6,7,8,9,10],
+        financialFooter
+    );
+
+    $('pdfReport').innerHTML = `
+
+        <div class="pdf-title">
+            LEASE PAYMENT SCHEDULE
+        </div>
+
+        <div class="pdf-subtitle">
+            Contract Summary & Payment Schedule
+        </div>
+
+        <div class="pdf-info">
+            ${pdfInfo}
+        </div>
+
+        ${paymentTable}
+
+        <div class="pdf-page-break"></div>
+
+        ${financialTable}
+
+        <div class="pdf-note">
+            Figures are displayed to two decimal places.
+            Please verify calculation results before contractual use.
+        </div>
+    `;
+}
+
+function printReport() {
+
+    if(!lastRows.length) {
+        alert('กรุณากรอกข้อมูลให้ครบก่อนพิมพ์รายงาน');
+        return;
+    }
+
+    window.print();
+}
+
+/* =========================
+   CSV EXPORT
+========================= */
+
+function exportCsv() {
+
+    if(!lastRows.length) return;
+
+    const h = [
+        'No.',
+        'From Date',
+        'To Date',
+        'Payment Due Date',
+        'Monthly Lease',
+        'Other Cost',
+        'Opening Principal',
+        'Payment',
+        'Interest',
+        'Principal',
+        'Principal Balance'
+    ];
+
+    const csv = '\ufeff' + [
+        h,
+        ...lastRows.map(r =>
+            r.map((x,i) =>
+                i>3 ? Number(x).toFixed(2) : x
+            )
+        )
+    ].map(r =>
+        r.map(x => `"${String(x).replace(/"/g,'""')}"`).join(',')
+    ).join('\r\n');
+
+    const blob = new Blob(
+        [csv],
+        {type:'text/csv;charset=utf-8'}
+    );
+
+    const url = URL.createObjectURL(blob);
+
+    const a = document.createElement('a');
+
+    a.href = url;
+
+    const contract = raw('contract').replace(/[\\/:*?"<>|]/g,'_');
+
+    a.download =
+        'lease-schedule' +
+        (contract ? '-' + contract : '') +
+        '.csv';
+
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+
+    setTimeout(() => URL.revokeObjectURL(url),1000);
+}
+
+/* =========================
+   INITIALIZE
+========================= */
+
 build();
-</script></body></html>
+
+</script>
+
+</body>
+</html>
